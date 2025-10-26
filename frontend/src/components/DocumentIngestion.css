@@ -1,0 +1,148 @@
+.document-ingestion {
+  background: white;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+.document-ingestion__title {
+  margin: 0 0 1rem 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #333;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.document-ingestion__tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  border-bottom: 2px solid #e0e0e0;
+}
+
+.document-ingestion__tab {
+  flex: 1;
+  padding: 0.5rem 1rem;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #666;
+  transition: all 0.2s;
+}
+
+.document-ingestion__tab:hover:not(:disabled) {
+  color: #333;
+  background-color: #f5f5f5;
+}
+
+.document-ingestion__tab--active {
+  color: #1976d2;
+  border-bottom-color: #1976d2;
+}
+
+.document-ingestion__tab:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.document-ingestion__message {
+  padding: 0.75rem;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.document-ingestion__message--success {
+  background-color: #e8f5e9;
+  color: #2e7d32;
+  border: 1px solid #66bb6a;
+}
+
+.document-ingestion__message--error {
+  background-color: #ffebee;
+  color: #c62828;
+  border: 1px solid #ef5350;
+}
+
+.document-ingestion__form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.document-ingestion__input {
+  width: 100%;
+  padding: 0.625rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 0.875rem;
+  font-family: inherit;
+  transition: border-color 0.2s;
+}
+
+.document-ingestion__input:focus {
+  outline: none;
+  border-color: #1976d2;
+}
+
+.document-ingestion__input:disabled {
+  background-color: #f5f5f5;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.document-ingestion__textarea {
+  width: 100%;
+  padding: 0.625rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 0.875rem;
+  font-family: inherit;
+  resize: vertical;
+  min-height: 120px;
+  transition: border-color 0.2s;
+}
+
+.document-ingestion__textarea:focus {
+  outline: none;
+  border-color: #1976d2;
+}
+
+.document-ingestion__textarea:disabled {
+  background-color: #f5f5f5;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.document-ingestion__button {
+  padding: 0.625rem 1rem;
+  background-color: #1976d2;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.document-ingestion__button:hover:not(:disabled) {
+  background-color: #1565c0;
+}
+
+.document-ingestion__button:disabled {
+  background-color: #bdbdbd;
+  cursor: not-allowed;
+}
+
+.document-ingestion__button:focus {
+  outline: 2px solid #1976d2;
+  outline-offset: 2px;
+}

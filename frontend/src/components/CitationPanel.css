@@ -1,0 +1,65 @@
+.citation-panel {
+  background: #f9f9f9;
+  border-radius: 8px;
+  padding: 1rem;
+  margin-top: 1rem;
+  border-left: 4px solid #1976d2;
+}
+
+.citation-panel__title {
+  margin: 0 0 0.75rem 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #333;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.citation-panel__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.citation-panel__item {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.citation-panel__item:last-child {
+  border-bottom: none;
+}
+
+.citation-panel__content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.citation-panel__link {
+  color: #1976d2;
+  text-decoration: none;
+  font-weight: 500;
+  word-break: break-word;
+}
+
+.citation-panel__link:hover {
+  text-decoration: underline;
+}
+
+.citation-panel__link:focus {
+  outline: 2px solid #1976d2;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.citation-panel__text {
+  font-weight: 500;
+  color: #333;
+}
+
+.citation-panel__id {
+  font-size: 0.75rem;
+  color: #666;
+  font-family: monospace;
+}

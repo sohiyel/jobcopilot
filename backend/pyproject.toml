@@ -1,0 +1,21 @@
+[project]
+name = "llm-agent-backend"
+version = "0.1.0"
+description = "Backend package for the LLM agent template"
+readme = "../README.md"
+authors = [{name = "LLM Agent Template", email = "dev@example.com"}]
+dependencies = []
+requires-python = ">=3.11"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+pythonpath = ["."]
+markers = [
+    "integration: marks tests as integration tests (slow, requires real API calls)",
+]
+# Skip integration tests by default (run with: pytest -m integration)
+addopts = "-m 'not integration'"

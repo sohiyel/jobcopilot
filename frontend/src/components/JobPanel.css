@@ -1,0 +1,144 @@
+.job-panel {
+  background: white;
+  border-radius: 8px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.job-panel__title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0 0 0.5rem 0;
+  color: #333;
+}
+
+.job-panel__subtitle {
+  font-size: 0.875rem;
+  color: #666;
+  margin: 0 0 1.5rem 0;
+}
+
+.job-panel__form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  min-height: 0;
+}
+
+.job-panel__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.job-panel__field label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #333;
+}
+
+.job-panel__field .required {
+  color: #e53e3e;
+}
+
+.job-panel__field input,
+.job-panel__field textarea {
+  padding: 0.75rem;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  transition: border-color 0.2s;
+}
+
+.job-panel__field input:focus,
+.job-panel__field textarea:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.job-panel__field input:disabled,
+.job-panel__field textarea:disabled {
+  background-color: #f5f5f5;
+  cursor: not-allowed;
+}
+
+.job-panel__field textarea {
+  resize: vertical;
+  min-height: 200px;
+  line-height: 1.5;
+}
+
+.job-panel__hint {
+  font-size: 0.75rem;
+  color: #666;
+  margin: -0.25rem 0 0 0;
+}
+
+.job-panel__error {
+  padding: 0.75rem;
+  background-color: #fee;
+  border: 1px solid #fcc;
+  border-radius: 6px;
+  color: #c33;
+  font-size: 0.875rem;
+}
+
+.job-panel__warning {
+  padding: 0.75rem;
+  background-color: #fff3cd;
+  border: 1px solid #ffeeba;
+  border-radius: 6px;
+  color: #856404;
+  font-size: 0.875rem;
+}
+
+.job-panel__generate {
+  padding: 1rem;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  margin-top: 1rem;
+  flex-shrink: 0;
+}
+
+.job-panel__generate:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+.job-panel__generate:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.job-panel__note {
+  font-size: 0.875rem;
+  color: #666;
+  margin: 0;
+  padding: 0.75rem;
+  background: #f5f7ff;
+  border-radius: 6px;
+  border-left: 3px solid #667eea;
+}
+
+@media (max-width: 1400px) {
+  .job-panel {
+    height: auto;
+    max-height: 600px;
+  }
+}

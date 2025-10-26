@@ -1,0 +1,81 @@
+services:
+  backend:
+    build:
+      context: ../..
+      dockerfile: infra/docker/backend.Dockerfile
+    command: uvicorn backend.app.main:app --host 0.0.0.0 --port 8000 --reload
+    env_file:
+      - ../../.env
+    environment:
+      - PYTHONUNBUFFERED=1
+      - DB_HOST=db
+      - DB_PORT=5432
+      - VECTOR_DB_HOST=vector-db
+    ports:
+      - "8001:8000"
+    volumes:
+      - ../../backend:/app/backend
+    depends_on:
+      - db
+      - vector-db
+
+  worker:
+    build:
+      context: ../..
+      dockerfile: infra/docker/backend.Dockerfile
+    command: python -m backend.app.workers.ingest_worker
+    env_file:
+      - ../../.env
+    environment:
+      - PYTHONUNBUFFERED=1
+      - DB_HOST=db
+      - DB_PORT=5432
+      - VECTOR_DB_HOST=vector-db
+      - WORKER_POLL_INTERVAL=5
+      - WORKER_BATCH_SIZE=10
+      - STORAGE_BUCKET=letters
+    volumes:
+      - ../../backend:/app/backend
+    depends_on:
+      - db
+      - vector-db
+
+  frontend:
+    build:
+      context: ../..
+      dockerfile: infra/docker/frontend.Dockerfile
+    env_file:
+      - ../../.env
+    command: sh -c "npm install && npm run dev -- --host 0.0.0.0 --port 5173"
+    ports:
+      - "5173:5173"
+    volumes:
+      - ../../frontend:/app
+    depends_on:
+      - backend
+
+  db:
+    image: ankane/pgvector
+    environment:
+      POSTGRES_USER: ${DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-postgres}
+      POSTGRES_DB: ${DB_NAME:-agent}
+    ports:
+      - "${DB_EXTERNAL_PORT:-5432}:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+
+  vector-db:
+    image: ankane/pgvector
+    environment:
+      POSTGRES_USER: ${VECTOR_DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${VECTOR_DB_PASSWORD:-postgres}
+      POSTGRES_DB: ${VECTOR_DB_NAME:-vector}
+    ports:
+      - "${VECTOR_DB_EXTERNAL_PORT:-6432}:5432"
+    volumes:
+      - vector-data:/var/lib/postgresql/data
+
+volumes:
+  db-data:
+  vector-data:

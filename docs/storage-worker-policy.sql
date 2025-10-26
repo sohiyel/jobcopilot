@@ -1,0 +1,24 @@
+-- Storage Configuration for Ingestion Worker
+--
+-- SECURITY NOTE: The ingestion worker uses the service role key to download files.
+-- However, we implement defense-in-depth by:
+-- 1. Validating file paths match the document's user_id in application code
+-- 2. Maintaining audit logs of all file accesses with user context
+-- 3. Using the storage path convention: {user_id}/{timestamp}-{filename}
+--
+-- The service role bypasses RLS for storage operations, but the application
+-- enforces user ownership validation before downloading.
+--
+-- See: backend/app/core/supabase.py::download_file() for validation logic
+
+-- NO ADDITIONAL STORAGE POLICIES NEEDED
+-- The service role key already has access to the storage bucket.
+-- Security is enforced at the application level via path validation.
+
+-- IMPORTANT: Ensure your storage paths follow this convention:
+-- Format: {user_id}/{timestamp}-{filename}
+-- Example: dcc9edb7-be04-42da-990b-46aef2411bb3/1760476978263-document.pdf
+--
+-- This is validated in backend/app/core/supabase.py line 135:
+--   if user_id and not path.startswith(f"{user_id}/"):
+--       raise RuntimeError(f"Access denied: File path does not match user ID")
